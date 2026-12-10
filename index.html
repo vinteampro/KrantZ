@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Праздничная компания Анны Кранц — прототип</title>
+<meta name="claude:search" content="Прототип сайта цирка и праздничного агентства в стиле бумажного кукольного театра и книжки-раскладушки. При прокрутке поднимается занавес, хозяйка цирка в царском костюме представляет труппу картонных артистов на поклоне, камера проезжает сквозь сцену в каталог для детей, где текст листается внутри рамки-афиши, а поверх появляются шары, клоун и мяч. Гравюрная иллюстрация, бархатный красный, крем и золото.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, театральный, спокойный — «мы артисты, а не агенты»
+   IDEA: бумажный театр на бархатном столе; одна непрерывная сцена, камера проезжает сквозь портал
+   PICTURE: портал, занавес, труппа на поклоне; задник сцены становится фоном каталога
+   COLOUR and TYPE: бархат #1a0f10, малиновый #8e1b2b, крем #f4e9d0, золото — только акцент; Playfair Display SC + Lora
+   LAYOUT: шапка-полоса, один закреплённый кадр на всю историю, затем полоса «дальше» и подвал */
+:root{color-scheme:dark;--ink:#1a0f10;--crimson:#8e1b2b;--deep:#5e1220;--gold:#c9a24a;--gold2:#ecd394;--teal:#1f5f5f;--cream:#f4e9d0;--paper:#efe2c4;--text:#2b1a12}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--cream);overflow-x:clip}
+body{font:17px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:"Playfair Display SC",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+img{display:block;user-select:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:12px max(4vw,16px);background:#1a0f10d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #c9a24a33;font-size:15px}
+.logo{font-family:"Playfair Display SC",serif;font-weight:900;font-size:20px;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:20px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{text-decoration:none;opacity:.85;padding:10px 0}.nav a:hover{opacity:1;color:var(--gold2)}
+.phone{white-space:nowrap;font-weight:600;color:var(--gold2);text-decoration:none;padding:10px 14px;border:1px solid #c9a24a77;border-radius:999px}
+@media(max-width:900px){.nav{display:none}.phone{margin-inline-start:auto}}
+@media(max-width:420px){.logo{font-size:16px}.phone{font-size:14px;padding:8px 10px}}
+</style>
+<header class="top">
+  <a class="logo" href="#show">Царский цирк</a>
+  <nav class="nav"><a href="#show">Каталог</a><a href="#show">Цирковые животные</a><a href="#show">Авторские программы</a><a href="#show">Кранц Клуб</a><a href="#next">О проекте</a><a href="#contacts">Контакты</a></nav>
+  <a class="phone" href="tel:+79851914775">+7 (985) 191-47-75</a>
+</header>
+
+<style>
+#show{height:920vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
+  background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
+.stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
+@media(max-aspect-ratio:11/10){.stage{width:calc(86svh*1.542);margin-top:3svh}}
+.book{position:absolute;inset:0;transform-origin:50% 60%}
+.open{position:absolute;left:16.5%;top:19%;width:67%;height:65%;overflow:hidden;background:#2a0d12;isolation:isolate;z-index:0}
+.back{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:filter,transform}
+.drape{position:absolute;inset:-1% -1% auto;height:104%;will-change:transform;
+  background:linear-gradient(#0000 93%,var(--gold) 93%,var(--gold2) 95%,#7a5a1f 97.5%,#0000 97.5%),
+  repeating-linear-gradient(90deg,#4f0d19 0,#7e1726 1.4cqw,#9c2333 2cqw,#7e1726 2.7cqw,#430a14 3.8cqw)}
+.peek{z-index:1}.drape{z-index:2}.drape::after{content:"";position:absolute;inset:0 0 7%;background:linear-gradient(#0007,#0000 35%,#0000 70%,#0006)}
+.fig{position:absolute;bottom:17.6%;height:24.5%;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer;background:none;border:0;padding:0;color:inherit;backface-visibility:hidden}
+.lab.hostlab{background:var(--crimson);color:var(--cream)}
+.fig img{height:100%;width:auto;filter:drop-shadow(.3cqw .5cqw .5cqw #0009)}
+.fig:hover img,.fig:focus-visible img{filter:drop-shadow(0 0 .8cqw #ecd394aa) drop-shadow(.3cqw .5cqw .5cqw #0009)}
+.fig:focus-visible{outline:none}
+.labels{position:absolute;left:0;right:0;top:84.6%;height:0}
+.lab{position:absolute;transform:translateX(-50%);white-space:nowrap;background:var(--cream);color:var(--deep);font:600 max(12px,1.1cqw)/1 Lora,serif;padding:.5cqw .9cqw;border-radius:999px;border:0;box-shadow:0 0 0 1.5px var(--gold),0 .2cqw .5cqw #0005;cursor:pointer;min-height:28px}
+.lab:hover,.lab:focus-visible{background:var(--crimson);color:var(--cream);outline:none}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1cqw 2cqw #000b)}
+.sign{position:absolute;left:31%;width:38%;top:15.5%;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 .6cqw .8cqw #0008)}
+.sign img{width:100%}
+.sign .txt{position:absolute;left:8%;right:8%;top:33%;bottom:7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--deep)}
+.sign h1{font-size:2.55cqw;font-weight:900}
+.sign p{margin:.6cqw 0 0;font:italic 1.2cqw/1.25 Lora,serif;color:var(--text)}
+.apron{position:absolute;left:19%;right:19%;top:88.2%;height:6.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--text);font-size:max(11px,1.2cqw);line-height:1.35;opacity:0}
+.apron b{font-family:"Playfair Display SC",serif;color:var(--deep);font-size:1.25em}
+@media(max-aspect-ratio:11/10){.labels{display:none}.apron{top:85%;height:9%}.sign{left:34.5%;width:31%}.sign h1{font-size:2.15cqw}.sign p{font-size:1.15cqw}.apron{left:34%;right:34%;font-size:max(10px,1.05cqw)}.apron span{display:none}}
+.hint{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#1a0f10cc;box-shadow:0 0 0 1.5px var(--gold),0 6px 18px #0008;display:grid;place-items:center;z-index:5}
+.hint i{width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:translateY(-3px) rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px) rotate(45deg)}}
+.peek{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#0000,#ffd98a66);opacity:0;pointer-events:none}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+
+<style>
+.kids{position:absolute;inset:0;pointer-events:none}
+.kids.on{pointer-events:auto}
+.shade{position:absolute;inset:0;opacity:0;background:
+  radial-gradient(42% 48% at 50% 54%,#ffe2a024,#0000 70%),
+  linear-gradient(#0000 72%,#140a0bdd 92%),
+  radial-gradient(75% 75% at 50% 50%,#0000 30%,#120809e6 100%)}
+.group{position:absolute;left:50%;top:50%;height:min(80svh,calc(80vw/.731));aspect-ratio:1655/2263;margin-top:4svh;transform:translate(-50%,-50%)}
+.card{position:absolute;inset:0;transform-origin:50% 100%;opacity:0;will-change:transform}
+.card>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 30px #000c)}
+.vp{position:absolute;left:21.5%;right:21.5%;top:24.5%;bottom:19%;overflow:hidden;color:var(--text);
+  -webkit-mask:linear-gradient(#0000,#000 7%,#000 90%,#0000);mask:linear-gradient(#0000,#000 7%,#000 90%,#0000)}
+.flow{padding:8% 0 30%;will-change:transform;font-size:clamp(14px,1.8svh,17px);line-height:1.5}
+.flow h2{font-size:clamp(26px,4.4svh,44px);color:var(--crimson);text-align:center}
+.flow .orn{display:block;text-align:center;color:#a07a2a;letter-spacing:.6em;margin:.5em 0 .9em}
+.flow .lead{text-align:center;font-style:italic;margin:0 0 1.3em}
+.row{border-top:1px solid #a07a2a66;padding:.85em 0;display:grid;grid-template-columns:auto 1fr;gap:.2em .8em;align-items:baseline}
+.row .n{font:900 clamp(22px,3.4svh,34px)/1 "Playfair Display SC",serif;color:var(--crimson);grid-row:span 2}
+.row h3{font-size:clamp(15px,2.2svh,21px);color:var(--teal)}
+.row p{margin:0;grid-column:2}
+.btn{display:block;margin:1.1em 0 .5em;padding:.8em 1em;border-radius:999px;background:var(--crimson);color:var(--cream);font-weight:600;text-align:center;text-decoration:none;box-shadow:inset 0 0 0 2px var(--gold);min-height:44px}
+.btn.alt{background:var(--teal)}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.note{font-size:13px;color:#7a5a3a;text-align:center;margin-top:.8em}
+/* props stand on the same floor line as the card and cast one shared shadow direction */
+.prop{position:absolute;opacity:0;will-change:transform;transform-origin:50% 100%}
+.prop img{width:100%;filter:drop-shadow(8px 10px 10px #0009)}
+.prop::after{content:"";position:absolute;left:8%;right:8%;bottom:-2.5%;height:5%;background:radial-gradient(50% 50% at 50% 50%,#000b,#0000 70%);z-index:-1}
+.p-clown{height:66%;aspect-ratio:.652;left:-56%;bottom:0}
+.p-ball{height:17%;aspect-ratio:1;left:-12%;bottom:-1%}
+.p-doll{height:43%;aspect-ratio:.613;right:-40%;bottom:0}
+.p-bal{height:36%;aspect-ratio:.62;right:-25%;top:-9%;transform-origin:30% 100%}
+.p-bal::after{display:none}
+.p-bal img{animation:bob 5s ease-in-out infinite;transform-origin:30% 100%}
+@keyframes bob{50%{transform:rotate(2.5deg)}}
+@media(max-width:700px){
+  .group{width:92vw;height:70svh;aspect-ratio:auto;margin-top:8svh}
+  .card{z-index:2;border-style:solid;border-width:78px 50px 60px;border-image:url(img/frame.webp) 335 215 260 215 fill / 78px 50px 60px stretch;filter:drop-shadow(0 14px 24px #000c)}
+  .card>img{display:none}
+  .vp{inset:0}
+  .flow{font-size:16px;padding:6% 2% 30%}
+  .flow h2{font-size:28px}
+  .prop{z-index:1}
+  .p-clown{height:30%;left:2%;top:-21%;bottom:auto}
+  .p-clown::after,.p-ball,.p-doll{display:none}
+  .p-bal{height:22%;right:-2%;top:-17%}
+}
+</style>
+
+<section id="show" aria-label="Праздничная компания Анны Кранц">
+  <div class="sticky">
+    <div class="stage" id="stage">
+      <div class="book" id="book">
+        <div class="open">
+          <img class="back" id="back" src="img/backdrop-fair.webp" alt="Задник сцены: ночная ярмарка с шатрами шапито">
+          <div class="peek" id="peek"></div>
+          <div class="drape" id="drape"></div>
+        </div>
+        <button class="fig anna" data-go="contacts" data-ar=".723" data-h=".31"><img src="img/anna.webp" alt="Анна Кранц в царском костюме приглашает познакомиться с труппой"></button>
+        <button class="fig" data-ar=".629" data-h=".245"><img src="img/alpaca.webp" alt="Альпака в цирковой попоне"></button>
+        <button class="fig" data-ar=".656" data-h=".245"><img src="img/magician.webp" alt="Фокусник с кроликом в цилиндре"></button>
+        <button class="fig" data-go="kids" data-ar=".652" data-h=".245"><img src="img/clown-bow.webp" alt="Клоун на поклоне"></button>
+        <button class="fig" data-ar=".658" data-h=".245"><img src="img/fairy.webp" alt="Фея с волшебной палочкой"></button>
+        <button class="fig" data-ar=".406" data-h=".245"><img src="img/hedgehog.webp" alt="Ёжик в цилиндре на тумбе"></button>
+        <img class="frame" src="img/stage.webp" alt="">
+        <div class="labels" id="labels"><button class="lab hostlab" data-go="contacts">Анна Кранц · на связи</button><button class="lab">Животные</button><button class="lab">Взрослым</button><button class="lab" data-go="kids">Детям</button><button class="lab">Авторские</button><button class="lab">Кранц Клуб</button></div>
+        <div class="sign" id="sign">
+          <img src="img/sign.webp" alt="">
+          <div class="txt"><h1>Царский цирк Анны&nbsp;Кранц</h1><p>Мы артисты, а не агенты</p></div>
+        </div>
+        <div class="apron" id="apron"><b>Вся труппа — наша собственная</b><span>178 животных · 83 цирковых номера · 64 авторских шоу · 330 костюмов</span></div>
+      </div>
+    </div>
+
+    <div class="kids" id="kids">
+      <div class="shade" id="shade"></div>
+      <div class="group" id="group">
+        <div class="prop p-bal" id="k-bal"><img src="img/balloons.webp" alt="Связка шаров, привязанная к афише"></div>
+        <div class="card" id="card">
+          <img src="img/frame.webp" alt="">
+          <div class="vp" id="vp"><div class="flow" id="flow">
+            <h2>Каталог для детей</h2>
+            <span class="orn">✦ ✦ ✦</span>
+            <p class="lead">Программы придумывают и ведут наши артисты. Новая программа появляется примерно раз в три месяца.</p>
+            <div class="row"><span class="n">83</span><h3>Цирковых номера</h3><p>Жонглёры, эквилибристы и фокусники прямо у вас в гостиной.</p></div>
+            <div class="row"><span class="n">64</span><h3>Авторских шоу</h3><p>Сюжетные представления с костюмами, музыкой и финалом-сюрпризом.</p></div>
+            <div class="row"><span class="n">168</span><h3>Мастер-классов</h3><p>Шары-фигуры, аквагрим, леденцы — каждый уносит домой своё.</p></div>
+            <div class="row"><span class="n">80</span><h3>Ростовых кукол</h3><p>Персонажи приходят поздравить, играют и фотографируются с гостями.</p></div>
+            <div class="row"><span class="n">330</span><h3>Анимационных костюмов</h3><p>Ведущий в образе держит ритм праздника от начала до торта.</p></div>
+            <a class="btn" href="#next">Смотреть весь каталог</a>
+            <a class="btn alt" href="#contacts">Помочь выбрать программу за 2 минуты</a>
+            <p class="note">Цифры — с текущего сайта, описания — примеры для прототипа</p>
+          </div></div>
+        </div>
+        <div class="prop p-clown" id="k-clown"><img src="img/clown-bow.webp" alt="Клоун из труппы представляет каталог"></div>
+        <div class="prop p-ball" id="k-ball"><img src="img/ball.webp" alt="Цирковой мяч"></div>
+        <div class="prop p-doll" id="k-doll"><img src="img/doll.webp" alt="Кукла-клоунесса"></div>
+      </div>
+    </div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(48px,8vw,110px) max(5vw,16px)}
+#next{background:linear-gradient(#1f0d10,#1a0f10);text-align:center}
+#next h2{font-size:clamp(30px,4vw,48px);color:var(--gold2);margin-bottom:.4em}
+#next p{max-width:62ch;margin:0 auto;color:#f4e9d0cc}
+.letter{max-width:640px;margin:0 auto;background:var(--paper);color:var(--text);padding:clamp(28px,5vw,56px);border-radius:6px;box-shadow:0 0 0 2px var(--gold),0 0 0 8px var(--crimson),0 0 0 10px var(--gold),0 24px 60px #000a;text-align:start}
+#next .letter h2{color:var(--crimson);margin-bottom:.6em}
+#next .letter p{color:var(--text);margin:0 0 1em;max-width:none}
+.letter .sig{font-style:italic;text-align:end}
+.letter .btn{display:inline-block;padding:.8em 1.6em}
+footer{border-top:1px solid #c9a24a33;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;font-size:15px;max-width:1240px;margin:0 auto}
+footer b{display:block;font-family:"Playfair Display SC",serif;color:var(--gold2);font-size:20px;margin-bottom:6px}
+footer a{text-decoration:none;white-space:nowrap}
+</style>
+<section class="band" id="next">
+  <div class="letter">
+    <h2>Анна, вот как может выглядеть ваш сайт</h2>
+    <p>Мы в студии vin.team придумали для Царского цирка сайт-театр. Гость открывает его, как книжку-раскладушку: поднимается занавес, вы представляете свою труппу, и каждый артист ведёт в свой раздел. Вас мы нарисовали по фотографии, артистов — по мотивам ваших программ.</p>
+    <p>Первый экран и детский каталог уже работают — пролистайте их ещё раз. Следующими можем собрать развороты для взрослых, программ с животными, авторских шоу и Кранц Клуба, а затем перенести настоящий каталог, отзывы и заявку. Давайте обсудим, что из этого вам ближе.</p>
+    <p class="sig">Егор, vin.team</p>
+    <a class="btn" href="https://vin.team">Обсудить продолжение</a>
+  </div>
+</section>
+<footer class="band" id="contacts">
+  <div><b>Праздничная компания Анны Кранц</b>Организация праздничных мероприятий</div>
+  <div><b>Телефоны</b><a href="tel:+79851914775">+7 (985) 191-47-75</a><br><a href="tel:+74951775245">+7 (495) 177-52-45</a></div>
+  <div><b>Напишите нам</b>Viber, VK, YouTube, OK</div>
+</footer>
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>1-Math.pow(1-t,3);
+const inout=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const peek=$('peek'),show=$('show'),stage=$('stage'),book=$('book'),backEl=$('back'),drape=$('drape'),sign=$('sign'),apron=$('apron'),hint=$('hint');
+const kids=$('kids'),shade=$('shade'),card=$('card'),vp=$('vp'),flow=$('flow'),labs=[...document.querySelectorAll('.lab')];
+const figs=[...document.querySelectorAll('.fig')];const labels=$('labels');
+const props=[
+  {el:$('k-clown'),a:.56,b:.64,from:[-30,0,0,-80]},
+  {el:$('k-bal'),a:.6,b:.67,from:[6,-40,10,0]},
+  {el:$('k-ball'),a:.7,b:.77,from:[-30,0,-260,0]},
+  {el:$('k-doll'),a:.76,b:.83,from:[25,0,0,80]}
+];
+/* lay the cast out from real image proportions: no overlaps, even gaps */
+let cast=[];
+function layout(){
+  const Ws=stage.offsetWidth,Hs=stage.offsetHeight,vis=innerWidth/Ws;
+  let L=Math.max(.19,.5-vis/2+.015),Rr=Math.min(.815,.5+vis/2-.015);
+  let hs=figs.map(f=>+f.dataset.h), ws=figs.map((f,i)=>+f.dataset.ar*hs[i]*Hs/Ws);
+  const minGap=.014, need=ws.reduce((a,b)=>a+b,0)+minGap*(figs.length-1);
+  const k=Math.min(1,(Rr-L)/need); hs=hs.map(h=>h*k); ws=ws.map(w=>w*k);
+  const gap=(Rr-L-ws.reduce((a,b)=>a+b,0))/(figs.length-1);
+  let x=L; cast=figs.map((f,i)=>{const c=x+ws[i]/2;x+=ws[i]+gap;f.style.left=c*100+'%';f.style.height=hs[i]*100+'%';if(labs[i])labs[i].style.left=c*100+'%';return{c,w:ws[i]}});
+}
+layout();addEventListener('resize',layout);
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+const at=f=>scrollTo({top:show.offsetTop+(show.offsetHeight-innerHeight)*f,behavior:R?'auto':'smooth'});
+[...figs,...document.querySelectorAll('.lab')].forEach(f=>f.addEventListener('click',()=>f.dataset.go==='kids'?at(.62):document.getElementById(f.dataset.go==='contacts'?'contacts':'next').scrollIntoView({behavior:R?'auto':'smooth'})));
+
+function render(p,time){
+  const dr=ease(seg(p,.02,.13)), z=inout(seg(p,.36,.54)), intro=ease(seg(p,0,.14));
+  /* dolly through the stage opening */
+  const Ws=stage.offsetWidth,Hs=stage.offsetHeight;
+  const ex=Math.max(0,Hs-innerHeight), y0=-ex*.25;      /* crop more at the top, keep the apron */
+  const Wo=.652*Ws,Ho=.58*Hs;
+  const s=Math.max(innerWidth/Wo,innerHeight/Ho)*1.05, k=(1.05-.05*intro)*(1+(s-1)*z);
+  stage.style.transform=`translate(-50%,-50%) translate(0px,${y0*(1-z)-.03*Hs*k*z}px) scale(${k})`;
+  const tease=R?0:(1-seg(p,0,.02))*(.5-.5*Math.cos(time/700))*5;   /* the curtain breathes: something is waiting behind it */
+  drape.style.transform=`translateY(${-dr*106-tease}%)`;
+  peek.style.opacity=(1-seg(p,0,.03))*tease/5;
+  const kk=seg(p,.5,.56);
+  backEl.style.filter=`blur(${1.4-.4*z+1.8*kk}px) brightness(${.86-.12*z-.14*kk}) saturate(${1-.15*kk})`;
+  backEl.style.transform=`translate(${mx*-.6}%,${my*-.4}%) scale(${1.04-.04*z})`;
+  const out=inout(seg(p,.33,.5));
+  figs.forEach((f,i)=>{
+    const a=.08+i*.018, up=ease(seg(p,a,a+.06));
+    const bow=Math.sin(Math.PI*seg(p,.2+i*.008,.28+i*.008));
+    const {c,w}=cast[i]||{c:.5,w:.1};
+    const dx=c<.5?(.15-(c+w/2)):(.85-(c-w/2));           /* walk fully behind the wings */
+    f.style.transform=`translateX(calc(-50% + ${dx*out*100}cqw)) perspective(60cqw) rotateX(${(1-up)*-80 - bow*14}deg)`;
+    f.style.opacity=seg(p,a,a+.015)*(out>=.995?0:1);
+    f.style.visibility=out>=.995?'hidden':'visible';
+  });
+  labels.style.opacity=seg(p,.2,.24)*(1-seg(p,.3,.34));
+  labels.style.pointerEvents=p>.2&&p<.32?'auto':'none';
+  const sw=R?0:Math.sin(time/900)*.7;
+  sign.style.transform=`translateY(${-seg(p,.29,.39)*150}%) rotate(${sw*(1-seg(p,.29,.34))}deg)`;
+  apron.style.opacity=seg(p,.21,.25)*(1-seg(p,.33,.37));
+  hint.style.opacity=1-seg(p,0,.04);
+  /* catalogue spread */
+  const ko=seg(p,.5,.54);
+  kids.classList.toggle('on',ko>.5);
+  shade.style.opacity=ko;
+  const f=back(seg(p,.52,.6));
+  card.style.opacity=seg(p,.51,.54);
+  card.style.transform=`perspective(1600px) rotateX(${(1-f)*80}deg) translateY(${(1-f)*8}%)`;
+  const sc=seg(p,.6,.96), dist=Math.max(0,flow.scrollHeight-vp.clientHeight);
+  flow.style.transform=`translateY(${-sc*dist}px)`;
+  for(const o of props){
+    const t=back(seg(p,o.a,o.b)),q=1-t,[x,y,r,ry]=o.from;
+    o.el.style.transform=`translate(${q*x}vw,${q*y}vh) rotate(${q*r}deg) rotateY(${q*ry}deg)`;
+    o.el.style.opacity=seg(p,o.a,o.a+.02);
+  }
+}
+function prog(){const r=show.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function frame(time){mx+=(tx-mx)*.06;my+=(ty-my)*.06;render(prog(),time);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
