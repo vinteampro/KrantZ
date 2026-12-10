@@ -43,6 +43,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 <style>
 #show{height:920vh;position:relative}
+@media(max-aspect-ratio:11/10){#show{height:1300vh}}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
   background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
 .stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
@@ -271,7 +272,7 @@ function render(p,time){
   const vis=innerWidth/Ws, n=cast.length;
   let off=0;
   if(portrait&&n){                                 /* one artist at a time, with a pause on each */
-    const t=seg(p,P0,P1)*(n-1), k=Math.min(n-2,Math.floor(t)), fr=t-k, sm=inout(seg(fr,.3,.7));
+    const t=seg(p,P0,P1)*(n-1), k=Math.min(n-2,Math.floor(t)), fr=t-k, sm=inout(seg(fr,.35,.65));
     off=.5-(cast[k].c+(cast[k+1].c-cast[k].c)*sm);
   }
   figs.forEach((f,i)=>{
@@ -279,7 +280,7 @@ function render(p,time){
     let up,bow;
     if(portrait){
       const x=c+off; f.style.left=x*100+'%'; if(labs[i])labs[i].style.left=x*100+'%';
-      up=p<.08?0:ease(seg(vis*.55-Math.abs(x-.5),0,vis*.25)); bow=0;
+      up=Math.min(ease(seg(p,.055,.1)),ease(seg(vis*.55-Math.abs(x-.5),0,vis*.25))); bow=0;
       if(labs[i])labs[i].style.opacity=seg(vis*.3-Math.abs(x-.5),0,vis*.15);
     }else{
       const a=.08+i*.018; up=ease(seg(p,a,a+.06));
@@ -311,7 +312,13 @@ function render(p,time){
     o.el.style.opacity=seg(p,o.a,o.a+.02);
   }
 }
-function prog(){const r=show.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function prog(){
+  const r=show.getBoundingClientRect(), raw=cl(-r.top/(r.height-innerHeight));
+  if(!portrait) return raw;
+  /* phones: same story, but the parade gets ~1 screen of scroll per artist */
+  const d=raw*(r.height-innerHeight)/innerHeight*100, A=90, B=A+(figs.length-1)*110, T=(r.height-innerHeight)/innerHeight*100;
+  return d<A?d/A*P0 : d<B?P0+(d-A)/(B-A)*(P1-P0) : P1+(d-B)/(T-B)*(1-P1);
+}
 let lastP=-1,lastM=9;
 function frame(time){
   mx+=(tx-mx)*.06;my+=(ty-my)*.06;
