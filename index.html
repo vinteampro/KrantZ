@@ -46,7 +46,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
   background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
 .stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
-@media(max-aspect-ratio:11/10){.stage{width:calc(86svh*1.542);margin-top:3svh}}
+@media(max-aspect-ratio:11/10){.stage{width:calc(100svh*1.542)}}
 .book{position:absolute;inset:0;transform-origin:50% 60%}
 .open{position:absolute;left:16.5%;top:19%;width:67%;height:65%;overflow:hidden;background:#2a0d12;isolation:isolate;z-index:0}
 .back{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:filter,transform}
@@ -70,7 +70,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .sign p{margin:.6cqw 0 0;font:italic 1.2cqw/1.25 Lora,serif;color:var(--text)}
 .apron{position:absolute;left:19%;right:19%;top:88.2%;height:6.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--text);font-size:max(11px,1.2cqw);line-height:1.35;opacity:0}
 .apron b{font-family:"Playfair Display SC",serif;color:var(--deep);font-size:1.25em}
-@media(max-aspect-ratio:11/10){.labels{display:none}.apron{top:85%;height:9%}.sign{left:34.5%;width:31%}.sign h1{font-size:2.15cqw}.sign p{font-size:1.15cqw}.apron{left:34%;right:34%;font-size:max(10px,1.05cqw)}.apron span{display:none}}
+@media(max-aspect-ratio:11/10){.lab{font-size:max(15px,1.25cqw);padding:.55cqw 1.1cqw}.apron{top:89%;height:6%}.sign{left:36%;width:28%;top:17%}.sign h1{font-size:2.05cqw}.sign p{font-size:1.15cqw}.apron{left:35%;right:35%;font-size:max(12px,1.1cqw)}.apron span{display:none}}
 .hint{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#1a0f10cc;box-shadow:0 0 0 1.5px var(--gold),0 6px 18px #0008;display:grid;place-items:center;z-index:5}
 .hint i{width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:translateY(-3px) rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px) rotate(45deg)}}
@@ -230,8 +230,15 @@ const props=[
 ];
 /* lay the cast out from real image proportions: no overlaps, even gaps */
 let cast=[];
+let portrait=false;
 function layout(){
   const Ws=stage.offsetWidth,Hs=stage.offsetHeight,vis=innerWidth/Ws;
+  portrait=innerWidth/innerHeight<1.1;
+  if(portrait){                                   /* phones: a parade of big figures */
+    const hs=figs.map((f,i)=>i===0?.43:.36), ws=figs.map((f,i)=>+f.dataset.ar*hs[i]*Hs/Ws), gap=vis*.22;
+    let x=0; cast=figs.map((f,i)=>{const c=x+ws[i]/2;x+=ws[i]+gap;f.style.height=hs[i]*100+'%';return{c,w:ws[i]}});
+    return;
+  }
   let L=Math.max(.19,.5-vis/2+.015),Rr=Math.min(.815,.5+vis/2-.015);
   let hs=figs.map(f=>+f.dataset.h), ws=figs.map((f,i)=>+f.dataset.ar*hs[i]*Hs/Ws);
   const minGap=.014, need=ws.reduce((a,b)=>a+b,0)+minGap*(figs.length-1);
@@ -260,20 +267,29 @@ function render(p,time){
   backEl.style.filter=`blur(${1.4-.4*z+1.8*kk}px) brightness(${.86-.12*z-.14*kk}) saturate(${1-.15*kk})`;
   backEl.style.transform=`translate(${mx*-.6}%,${my*-.4}%) scale(${1.04-.04*z})`;
   const out=inout(seg(p,.33,.5));
+  const vis=innerWidth/Ws, n=cast.length;
+  const par=inout(seg(p,.1,.32)), off=portrait&&n?.5-(cast[0].c+par*(cast[n-1].c-cast[0].c)):0;
   figs.forEach((f,i)=>{
-    const a=.08+i*.018, up=ease(seg(p,a,a+.06));
-    const bow=Math.sin(Math.PI*seg(p,.2+i*.008,.28+i*.008));
     const {c,w}=cast[i]||{c:.5,w:.1};
-    const dx=c<.5?(.15-(c+w/2)):(.85-(c-w/2));           /* walk fully behind the wings */
+    let up,bow;
+    if(portrait){
+      const x=c+off; f.style.left=x*100+'%'; if(labs[i])labs[i].style.left=x*100+'%';
+      up=p<.08?0:ease(seg(vis*.62-Math.abs(x-.5),0,vis*.3)); bow=0;
+      if(labs[i])labs[i].style.opacity=up;
+    }else{
+      const a=.08+i*.018; up=ease(seg(p,a,a+.06));
+      bow=Math.sin(Math.PI*seg(p,.2+i*.008,.28+i*.008));
+    }
+    const x=portrait?c+off:c, dx=x<.5?(.15-(x+w/2)):(.85-(x-w/2));
     f.style.transform=`translateX(calc(-50% + ${dx*out*100}cqw)) perspective(60cqw) rotateX(${(1-up)*-80 - bow*14}deg)`;
-    f.style.opacity=seg(p,a,a+.015)*(out>=.995?0:1);
+    f.style.opacity=(portrait?Math.min(1,up*3):seg(p,.08+i*.018,.095+i*.018))*(out>=.995?0:1);
     f.style.visibility=out>=.995?'hidden':'visible';
   });
-  labels.style.opacity=seg(p,.2,.24)*(1-seg(p,.3,.34));
-  labels.style.pointerEvents=p>.2&&p<.32?'auto':'none';
+  labels.style.opacity=portrait?seg(p,.09,.12)*(1-seg(p,.33,.36)):seg(p,.2,.24)*(1-seg(p,.3,.34));
+  labels.style.pointerEvents=(portrait?p>.1&&p<.34:p>.2&&p<.32)?'auto':'none';
   const sw=R?0:Math.sin(time/900)*.7;
   sign.style.transform=`translateY(${-seg(p,.29,.39)*150}%) rotate(${sw*(1-seg(p,.29,.34))}deg)`;
-  apron.style.opacity=seg(p,.21,.25)*(1-seg(p,.33,.37));
+  apron.style.opacity=portrait?seg(p,.12,.16)*(1-seg(p,.33,.37)):seg(p,.21,.25)*(1-seg(p,.33,.37));
   hint.style.opacity=1-seg(p,0,.04);
   /* catalogue spread */
   const ko=seg(p,.5,.54);
