@@ -43,6 +43,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 <style>
 #show{height:920vh;position:relative}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+html.parade{scroll-snap-type:y proximity}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
   background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
 .stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
@@ -114,20 +116,22 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .p-bal img{animation:bob 5s ease-in-out infinite;transform-origin:30% 100%}
 @keyframes bob{50%{transform:rotate(2.5deg)}}
 @media(max-width:700px){
-  .group{width:92vw;height:70svh;aspect-ratio:auto;margin-top:8svh}
-  .card{z-index:2;border-style:solid;border-width:78px 50px 60px;border-image:url(img/frame.webp) 335 215 260 215 fill / 78px 50px 60px stretch;filter:drop-shadow(0 14px 24px #000c)}
+  .group{width:92vw;height:80svh;aspect-ratio:auto;margin-top:5svh}
+  .card{inset:0 0 auto 0;height:76%;z-index:1;border-style:solid;border-width:74px 48px 58px;border-image:url(img/frame.webp) 335 215 260 215 fill / 74px 48px 58px stretch;filter:drop-shadow(0 14px 24px #000c)}
   .card>img{display:none}
   .vp{inset:0}
   .flow{font-size:16px;padding:6% 2% 30%}
   .flow h2{font-size:28px}
-  .prop{z-index:1}
-  .p-clown{height:30%;left:2%;top:-21%;bottom:auto}
-  .p-clown::after,.p-ball,.p-doll{display:none}
-  .p-bal{height:22%;right:-2%;top:-17%}
+  .prop{z-index:2}
+  .p-bal{display:none}
+  .p-clown{height:36%;left:3%;bottom:0;top:auto}
+  .p-ball{display:block;height:11%;left:37%;bottom:-.5%}
+  .p-doll{display:block;height:27%;right:5%;bottom:0}
+}
 }
 </style>
 
-<section id="show" aria-label="Праздничная компания Анны Кранц">
+<section id="show" aria-label="Царский цирк Анны Кранц"><div id="snaps"></div>
   <div class="sticky">
     <div class="stage" id="stage">
       <div class="book" id="book">
@@ -230,13 +234,17 @@ const props=[
 ];
 /* lay the cast out from real image proportions: no overlaps, even gaps */
 let cast=[];
-let portrait=false;
+let portrait=false;const P0=.1,P1=.32;
 function layout(){
+  document.getElementById('snaps').innerHTML='';document.documentElement.classList.remove('parade');
   const Ws=stage.offsetWidth,Hs=stage.offsetHeight,vis=innerWidth/Ws;
   portrait=innerWidth/innerHeight<1.1;
   if(portrait){                                   /* phones: a parade of big figures */
     const hs=figs.map((f,i)=>i===0?.43:.36), ws=figs.map((f,i)=>+f.dataset.ar*hs[i]*Hs/Ws), gap=vis*.22;
     let x=0; cast=figs.map((f,i)=>{const c=x+ws[i]/2;x+=ws[i]+gap;f.style.height=hs[i]*100+'%';return{c,w:ws[i]}});
+    const span=show.offsetHeight-innerHeight, n=figs.length;
+    document.getElementById('snaps').innerHTML=figs.map((f,i)=>`<i class="snap" style="top:${Math.round((P0+i/(n-1)*(P1-P0))*span)}px"></i>`).join('');
+    document.documentElement.classList.add('parade');
     return;
   }
   let L=Math.max(.19,.5-vis/2+.015),Rr=Math.min(.815,.5+vis/2-.015);
@@ -268,14 +276,18 @@ function render(p,time){
   backEl.style.transform=`translate(${mx*-.6}%,${my*-.4}%) scale(${1.04-.04*z})`;
   const out=inout(seg(p,.33,.5));
   const vis=innerWidth/Ws, n=cast.length;
-  const par=inout(seg(p,.1,.32)), off=portrait&&n?.5-(cast[0].c+par*(cast[n-1].c-cast[0].c)):0;
+  let off=0;
+  if(portrait&&n){                                 /* one artist at a time, with a pause on each */
+    const t=seg(p,P0,P1)*(n-1), k=Math.min(n-2,Math.floor(t)), fr=t-k, sm=inout(seg(fr,.3,.7));
+    off=.5-(cast[k].c+(cast[k+1].c-cast[k].c)*sm);
+  }
   figs.forEach((f,i)=>{
     const {c,w}=cast[i]||{c:.5,w:.1};
     let up,bow;
     if(portrait){
       const x=c+off; f.style.left=x*100+'%'; if(labs[i])labs[i].style.left=x*100+'%';
-      up=p<.08?0:ease(seg(vis*.62-Math.abs(x-.5),0,vis*.3)); bow=0;
-      if(labs[i])labs[i].style.opacity=up;
+      up=p<.08?0:ease(seg(vis*.55-Math.abs(x-.5),0,vis*.25)); bow=0;
+      if(labs[i])labs[i].style.opacity=seg(vis*.3-Math.abs(x-.5),0,vis*.15);
     }else{
       const a=.08+i*.018; up=ease(seg(p,a,a+.06));
       bow=Math.sin(Math.PI*seg(p,.2+i*.008,.28+i*.008));
