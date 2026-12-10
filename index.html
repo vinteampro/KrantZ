@@ -44,10 +44,10 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 <style>
 #show{height:920vh;position:relative}
 @media(max-aspect-ratio:11/10){#show{height:1300vh}}
-.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
+.sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
   background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
-.stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
-@media(max-aspect-ratio:11/10){.stage{width:calc(100svh*1.542)}}
+.stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100dvh*1.542));container-type:inline-size;will-change:transform}
+@media(max-aspect-ratio:11/10){.stage{width:calc(100dvh*1.542)}}
 .book{position:absolute;inset:0;transform-origin:50% 60%}
 .open{position:absolute;left:16.5%;top:19%;width:67%;height:65%;overflow:hidden;background:#2a0d12;isolation:isolate;z-index:0}
 .back{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:transform;filter:blur(1.2px) brightness(.86)}
@@ -86,18 +86,18 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   radial-gradient(42% 48% at 50% 54%,#ffe2a024,#0000 70%),
   linear-gradient(#0000 72%,#140a0bdd 92%),
   radial-gradient(75% 75% at 50% 50%,#0000 30%,#120809e6 100%)}
-.group{position:absolute;left:50%;top:50%;height:min(80svh,calc(80vw/.731));aspect-ratio:1655/2263;margin-top:4svh;transform:translate(-50%,-50%)}
+.group{position:absolute;left:50%;top:50%;height:min(80dvh,calc(80vw/.731));aspect-ratio:1655/2263;margin-top:4dvh;transform:translate(-50%,-50%)}
 .card{position:absolute;inset:0;transform-origin:50% 100%;opacity:0;will-change:transform}
 .card>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 30px #000c)}
 .vp{position:absolute;left:21.5%;right:21.5%;top:24.5%;bottom:19%;overflow:hidden;color:var(--text);
   -webkit-mask:linear-gradient(#0000,#000 7%,#000 90%,#0000);mask:linear-gradient(#0000,#000 7%,#000 90%,#0000)}
-.flow{padding:8% 0 30%;will-change:transform;font-size:clamp(14px,1.8svh,17px);line-height:1.5}
-.flow h2{font-size:clamp(26px,4.4svh,44px);color:var(--crimson);text-align:center}
+.flow{padding:8% 0 30%;will-change:transform;font-size:clamp(14px,1.8dvh,17px);line-height:1.5}
+.flow h2{font-size:clamp(26px,4.4dvh,44px);color:var(--crimson);text-align:center}
 .flow .orn{display:block;text-align:center;color:#a07a2a;letter-spacing:.6em;margin:.5em 0 .9em}
 .flow .lead{text-align:center;font-style:italic;margin:0 0 1.3em}
 .row{border-top:1px solid #a07a2a66;padding:.85em 0;display:grid;grid-template-columns:auto 1fr;gap:.2em .8em;align-items:baseline}
-.row .n{font:900 clamp(22px,3.4svh,34px)/1 "Playfair Display SC",serif;color:var(--crimson);grid-row:span 2}
-.row h3{font-size:clamp(15px,2.2svh,21px);color:var(--teal)}
+.row .n{font:900 clamp(22px,3.4dvh,34px)/1 "Playfair Display SC",serif;color:var(--crimson);grid-row:span 2}
+.row h3{font-size:clamp(15px,2.2dvh,21px);color:var(--teal)}
 .row p{margin:0;grid-column:2}
 .btn{display:block;margin:1.1em 0 .5em;padding:.8em 1em;border-radius:999px;background:var(--crimson);color:var(--cream);font-weight:600;text-align:center;text-decoration:none;box-shadow:inset 0 0 0 2px var(--gold);min-height:44px}
 .btn.alt{background:var(--teal)}
@@ -115,7 +115,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .p-bal img{animation:bob 5s ease-in-out infinite;transform-origin:30% 100%}
 @keyframes bob{50%{transform:rotate(2.5deg)}}
 @media(max-width:700px){
-  .group{width:92vw;height:80svh;aspect-ratio:auto;margin-top:5svh}
+  .group{width:92vw;height:80dvh;aspect-ratio:auto;margin-top:5dvh}
   .card{inset:0 0 auto 0;height:76%;z-index:1;border-style:solid;border-width:74px 48px 58px;border-image:url(img/frame.webp) 335 215 260 215 fill / 74px 48px 58px stretch;filter:drop-shadow(0 14px 24px #000c)}
   .card>img{display:none}
   .vp{inset:0}
@@ -328,6 +328,7 @@ function frame(time){
   requestAnimationFrame(frame);
 }
 addEventListener('resize',()=>{lastP=-1});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{layout();lastP=-1});
 requestAnimationFrame(frame);
 }
 </script>
