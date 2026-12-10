@@ -27,7 +27,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:12px max(4vw,16px);background:#1a0f10d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #c9a24a33;font-size:15px}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:12px max(4vw,16px);background:#1a0f10f2;border-bottom:1px solid #c9a24a33;font-size:15px}
 .logo{font-family:"Playfair Display SC",serif;font-weight:900;font-size:20px;color:var(--gold2);text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:20px;flex-wrap:wrap;margin-inline-start:auto}
 .nav a{text-decoration:none;opacity:.85;padding:10px 0}.nav a:hover{opacity:1;color:var(--gold2)}
@@ -43,15 +43,13 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 <style>
 #show{height:920vh;position:relative}
-.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
-html.parade{scroll-snap-type:y proximity}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1800px;perspective-origin:50% 70%;
   background:radial-gradient(90% 70% at 50% 55%,#3a1419 0%,#1f0d10 55%,#0f0708 100%)}
 .stage{position:absolute;left:50%;top:50%;aspect-ratio:2244/1455;width:max(100vw,calc(100svh*1.542));container-type:inline-size;will-change:transform}
 @media(max-aspect-ratio:11/10){.stage{width:calc(100svh*1.542)}}
 .book{position:absolute;inset:0;transform-origin:50% 60%}
 .open{position:absolute;left:16.5%;top:19%;width:67%;height:65%;overflow:hidden;background:#2a0d12;isolation:isolate;z-index:0}
-.back{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:filter,transform}
+.back{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:transform;filter:blur(1.2px) brightness(.86)}
 .drape{position:absolute;inset:-1% -1% auto;height:104%;will-change:transform;
   background:linear-gradient(#0000 93%,var(--gold) 93%,var(--gold2) 95%,#7a5a1f 97.5%,#0000 97.5%),
   repeating-linear-gradient(90deg,#4f0d19 0,#7e1726 1.4cqw,#9c2333 2cqw,#7e1726 2.7cqw,#430a14 3.8cqw)}
@@ -72,7 +70,7 @@ html.parade{scroll-snap-type:y proximity}
 .sign p{margin:.6cqw 0 0;font:italic 1.2cqw/1.25 Lora,serif;color:var(--text)}
 .apron{position:absolute;left:19%;right:19%;top:88.2%;height:6.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--text);font-size:max(11px,1.2cqw);line-height:1.35;opacity:0}
 .apron b{font-family:"Playfair Display SC",serif;color:var(--deep);font-size:1.25em}
-@media(max-aspect-ratio:11/10){.lab{font-size:max(15px,1.25cqw);padding:.55cqw 1.1cqw}.apron{top:89%;height:6%}.sign{left:36%;width:28%;top:17%}.sign h1{font-size:2.05cqw}.sign p{font-size:1.15cqw}.apron{left:35%;right:35%;font-size:max(12px,1.1cqw)}.apron span{display:none}}
+@media(max-aspect-ratio:11/10){.fig img,.fig:hover img{filter:none}.sign{filter:none}.lab{font-size:max(15px,1.25cqw);padding:.55cqw 1.1cqw}.apron{top:89%;height:6%}.sign{left:36%;width:28%;top:17%}.sign h1{font-size:2.05cqw}.sign p{font-size:1.15cqw}.apron{left:35%;right:35%;font-size:max(12px,1.1cqw)}.apron span{display:none}}
 .hint{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#1a0f10cc;box-shadow:0 0 0 1.5px var(--gold),0 6px 18px #0008;display:grid;place-items:center;z-index:5}
 .hint i{width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:translateY(-3px) rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px) rotate(45deg)}}
@@ -123,6 +121,7 @@ html.parade{scroll-snap-type:y proximity}
   .flow{font-size:16px;padding:6% 2% 30%}
   .flow h2{font-size:28px}
   .prop{z-index:2}
+  .prop img{filter:none}.card{filter:none}
   .p-bal{display:none}
   .p-clown{height:36%;left:3%;bottom:0;top:auto}
   .p-ball{display:block;height:11%;left:37%;bottom:-.5%}
@@ -131,7 +130,7 @@ html.parade{scroll-snap-type:y proximity}
 }
 </style>
 
-<section id="show" aria-label="Царский цирк Анны Кранц"><div id="snaps"></div>
+<section id="show" aria-label="Царский цирк Анны Кранц">
   <div class="sticky">
     <div class="stage" id="stage">
       <div class="book" id="book">
@@ -236,15 +235,11 @@ const props=[
 let cast=[];
 let portrait=false;const P0=.1,P1=.32;
 function layout(){
-  document.getElementById('snaps').innerHTML='';document.documentElement.classList.remove('parade');
   const Ws=stage.offsetWidth,Hs=stage.offsetHeight,vis=innerWidth/Ws;
   portrait=innerWidth/innerHeight<1.1;
   if(portrait){                                   /* phones: a parade of big figures */
     const hs=figs.map((f,i)=>i===0?.43:.36), ws=figs.map((f,i)=>+f.dataset.ar*hs[i]*Hs/Ws), gap=vis*.22;
     let x=0; cast=figs.map((f,i)=>{const c=x+ws[i]/2;x+=ws[i]+gap;f.style.height=hs[i]*100+'%';return{c,w:ws[i]}});
-    const span=show.offsetHeight-innerHeight, n=figs.length;
-    document.getElementById('snaps').innerHTML=figs.map((f,i)=>`<i class="snap" style="top:${Math.round((P0+i/(n-1)*(P1-P0))*span)}px"></i>`).join('');
-    document.documentElement.classList.add('parade');
     return;
   }
   let L=Math.max(.19,.5-vis/2+.015),Rr=Math.min(.815,.5+vis/2-.015);
@@ -271,8 +266,6 @@ function render(p,time){
   const tease=R?0:(1-seg(p,0,.02))*(.5-.5*Math.cos(time/700))*5;   /* the curtain breathes: something is waiting behind it */
   drape.style.transform=`translateY(${-dr*106-tease}%)`;
   peek.style.opacity=(1-seg(p,0,.03))*tease/5;
-  const kk=seg(p,.5,.56);
-  backEl.style.filter=`blur(${1.4-.4*z+1.8*kk}px) brightness(${.86-.12*z-.14*kk}) saturate(${1-.15*kk})`;
   backEl.style.transform=`translate(${mx*-.6}%,${my*-.4}%) scale(${1.04-.04*z})`;
   const out=inout(seg(p,.33,.5));
   const vis=innerWidth/Ws, n=cast.length;
@@ -299,7 +292,7 @@ function render(p,time){
   });
   labels.style.opacity=portrait?seg(p,.09,.12)*(1-seg(p,.33,.36)):seg(p,.2,.24)*(1-seg(p,.3,.34));
   labels.style.pointerEvents=(portrait?p>.1&&p<.34:p>.2&&p<.32)?'auto':'none';
-  const sw=R?0:Math.sin(time/900)*.7;
+  const sw=R||portrait?0:Math.sin(time/900)*.7;
   sign.style.transform=`translateY(${-seg(p,.29,.39)*150}%) rotate(${sw*(1-seg(p,.29,.34))}deg)`;
   apron.style.opacity=portrait?seg(p,.12,.16)*(1-seg(p,.33,.37)):seg(p,.21,.25)*(1-seg(p,.33,.37));
   hint.style.opacity=1-seg(p,0,.04);
@@ -319,7 +312,15 @@ function render(p,time){
   }
 }
 function prog(){const r=show.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
-function frame(time){mx+=(tx-mx)*.06;my+=(ty-my)*.06;render(prog(),time);requestAnimationFrame(frame)}
+let lastP=-1,lastM=9;
+function frame(time){
+  mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+  const p=prog(), m=Math.abs(tx-mx)+Math.abs(ty-my);
+  const idle=!R&&p<.34&&!portrait;                 /* curtain breathing / sign swing on big screens */
+  if(p!==lastP||m>.002||idle||(p<.03&&!R)){render(p,time);lastP=p}
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{lastP=-1});
 requestAnimationFrame(frame);
 }
 </script>
