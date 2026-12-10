@@ -64,7 +64,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .lab{position:absolute;transform:translateX(-50%);white-space:nowrap;background:var(--cream);color:var(--deep);font:600 max(12px,1.1cqw)/1 Lora,serif;padding:.5cqw .9cqw;border-radius:999px;border:0;box-shadow:0 0 0 1.5px var(--gold),0 .2cqw .5cqw #0005;cursor:pointer;min-height:28px}
 .lab:hover,.lab:focus-visible{background:var(--crimson);color:var(--cream);outline:none}
 .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1cqw 2cqw #000b)}
-.sign{position:absolute;left:31%;width:38%;top:15.5%;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 .6cqw .8cqw #0008)}
+.sign{position:absolute;z-index:5;left:31%;width:38%;top:15.5%;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 .6cqw .8cqw #0008)}
 .sign img{width:100%}
 .sign .txt{position:absolute;left:8%;right:8%;top:33%;bottom:7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--deep)}
 .sign h1{font-size:2.55cqw;font-weight:900}
@@ -72,7 +72,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .apron{position:absolute;left:19%;right:19%;top:88.2%;height:6.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--text);font-size:max(11px,1.2cqw);line-height:1.35;opacity:0}
 .apron b{font-family:"Playfair Display SC",serif;color:var(--deep);font-size:1.25em}
 @media(max-aspect-ratio:11/10){.fig img,.fig:hover img{filter:none}.sign{filter:none}.lab{font-size:max(15px,1.25cqw);padding:.55cqw 1.1cqw}.apron{top:89%;height:6%}.sign{left:36%;width:28%;top:17%}.sign h1{font-size:2.05cqw}.sign p{font-size:1.15cqw}.apron{left:35%;right:35%;font-size:max(12px,1.1cqw)}.apron span{display:none}}
-.tassel{position:absolute;left:50%;top:79.6%;width:3.6%;margin-left:-1.8%;transform-origin:50% 0;will-change:transform;pointer-events:none;z-index:3}
+.tassel{position:absolute;left:50%;top:79.6%;width:3.6%;margin-left:-1.8%;transform-origin:50% 0;will-change:transform;pointer-events:none;z-index:1}
 .tassel svg{display:block;width:100%;height:auto;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 .3cqw .3cqw #0007)}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media(max-aspect-ratio:11/10){.tassel{width:3.4%;margin-left:-1.7%}}
@@ -303,7 +303,7 @@ function render(p,time){
   sign.style.transform=`translateY(${-seg(p,.29,.39)*150}%) rotate(${sw*(1-seg(p,.29,.34))}deg)`;
   apron.style.opacity=portrait?seg(p,.12,.16)*(1-seg(p,.33,.37)):seg(p,.21,.25)*(1-seg(p,.33,.37));
   tassel.style.transform=`translateY(${-(dr*.7+tease/100*.68)*stage.offsetHeight}px)`;
-  tassel.style.opacity=1-seg(p,.06,.11);
+  tassel.style.opacity=1-seg(p,.015,.05);
   /* catalogue spread */
   const ko=seg(p,.5,.54);
   kids.classList.toggle('on',ko>.5);
