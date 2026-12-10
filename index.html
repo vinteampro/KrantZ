@@ -72,9 +72,10 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .apron{position:absolute;left:19%;right:19%;top:88.2%;height:6.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--text);font-size:max(11px,1.2cqw);line-height:1.35;opacity:0}
 .apron b{font-family:"Playfair Display SC",serif;color:var(--deep);font-size:1.25em}
 @media(max-aspect-ratio:11/10){.fig img,.fig:hover img{filter:none}.sign{filter:none}.lab{font-size:max(15px,1.25cqw);padding:.55cqw 1.1cqw}.apron{top:89%;height:6%}.sign{left:36%;width:28%;top:17%}.sign h1{font-size:2.05cqw}.sign p{font-size:1.15cqw}.apron{left:35%;right:35%;font-size:max(12px,1.1cqw)}.apron span{display:none}}
-.hint{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#1a0f10cc;box-shadow:0 0 0 1.5px var(--gold),0 6px 18px #0008;display:grid;place-items:center;z-index:5}
-.hint i{width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:translateY(-3px) rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(3px) rotate(45deg)}}
+.tassel{position:absolute;left:50%;top:79.6%;width:3.6%;margin-left:-1.8%;transform-origin:50% 0;will-change:transform;pointer-events:none;z-index:3}
+.tassel svg{display:block;width:100%;height:auto;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 .3cqw .3cqw #0007)}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-aspect-ratio:11/10){.tassel{width:3.4%;margin-left:-1.7%}}
 .peek{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#0000,#ffd98a66);opacity:0;pointer-events:none}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
@@ -147,6 +148,12 @@ img{display:block;user-select:none;-webkit-user-drag:none}
         <button class="fig" data-ar=".658" data-h=".245"><img src="img/fairy.webp" alt="Фея с волшебной палочкой"></button>
         <button class="fig" data-ar=".406" data-h=".245"><img src="img/hedgehog.webp" alt="Ёжик в цилиндре на тумбе"></button>
         <img class="frame" src="img/stage.webp" alt="">
+        <div class="tassel" id="tassel" aria-hidden="true"><svg viewBox="0 0 40 130"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1f"/><stop offset=".45" stop-color="#f0d58c"/><stop offset="1" stop-color="#8a6526"/></linearGradient></defs>
+          <path d="M20 0V50" stroke="#d4ad55" stroke-width="3.4"/><path d="M20 0V50" stroke="#5a3f12" stroke-width="3.2" stroke-dasharray="1.6 3.2" opacity=".45"/>
+          <circle cx="20" cy="54" r="6.5" fill="url(#gd)"/><ellipse cx="20" cy="62.5" rx="5" ry="2.2" fill="#8a6526"/>
+          <path d="M12.5 72Q12.5 63 20 63T27.5 72Z" fill="url(#gd)"/><rect x="11" y="71" width="18" height="4.5" rx="1.5" fill="#9c2333"/>
+          <g stroke="#d4ad55" stroke-width="1.8" stroke-linecap="round"><path d="M12 76 9 122"/><path d="M14.5 76 13 124"/><path d="M17 76 16.5 125"/><path d="M20 76V126"/><path d="M23 76 23.5 125"/><path d="M25.5 76 27 124"/><path d="M28 76 31 122"/></g>
+          <path d="M8.5 120Q20 128 31.5 120" stroke="#5a3f12" stroke-width="1" fill="none" opacity=".5"/></svg></div>
         <div class="labels" id="labels"><button class="lab hostlab" data-go="contacts">Анна Кранц · на связи</button><button class="lab">Животные</button><button class="lab">Взрослым</button><button class="lab" data-go="kids">Детям</button><button class="lab">Авторские</button><button class="lab">Кранц Клуб</button></div>
         <div class="sign" id="sign">
           <img src="img/sign.webp" alt="">
@@ -181,7 +188,6 @@ img{display:block;user-select:none;-webkit-user-drag:none}
         <div class="prop p-doll" id="k-doll"><img src="img/doll.webp" alt="Кукла-клоунесса"></div>
       </div>
     </div>
-    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -223,7 +229,7 @@ const seg=(p,a,b)=>cl((p-a)/(b-a));
 const ease=t=>1-Math.pow(1-t,3);
 const inout=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const back=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-const peek=$('peek'),show=$('show'),stage=$('stage'),book=$('book'),backEl=$('back'),drape=$('drape'),sign=$('sign'),apron=$('apron'),hint=$('hint');
+const peek=$('peek'),tassel=$('tassel'),show=$('show'),stage=$('stage'),book=$('book'),backEl=$('back'),drape=$('drape'),sign=$('sign'),apron=$('apron');
 const kids=$('kids'),shade=$('shade'),card=$('card'),vp=$('vp'),flow=$('flow'),labs=[...document.querySelectorAll('.lab')];
 const figs=[...document.querySelectorAll('.fig')];const labels=$('labels');
 const props=[
@@ -296,7 +302,8 @@ function render(p,time){
   const sw=R||portrait?0:Math.sin(time/900)*.7;
   sign.style.transform=`translateY(${-seg(p,.29,.39)*150}%) rotate(${sw*(1-seg(p,.29,.34))}deg)`;
   apron.style.opacity=portrait?seg(p,.12,.16)*(1-seg(p,.33,.37)):seg(p,.21,.25)*(1-seg(p,.33,.37));
-  hint.style.opacity=1-seg(p,0,.04);
+  tassel.style.transform=`translateY(${-(dr*.7+tease/100*.68)*stage.offsetHeight}px)`;
+  tassel.style.opacity=1-seg(p,.06,.11);
   /* catalogue spread */
   const ko=seg(p,.5,.54);
   kids.classList.toggle('on',ko>.5);
